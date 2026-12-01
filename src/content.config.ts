@@ -28,6 +28,20 @@ const projects = defineCollection({
     repo: z.string().url().optional(),
     demo: z.string().url().optional(),
     site: z.string().url().optional(),
+    // Optional media shown under the summary on the case page: a short muted
+    // loop (files in public/media/) or one of the custom diagrams.
+    media: z
+      .discriminatedUnion("kind", [
+        z.object({
+          kind: z.literal("video"),
+          src: z.string(),
+          poster: z.string(),
+          width: z.number(),
+          height: z.number(),
+        }),
+        z.object({ kind: z.literal("orchestrator-run") }),
+      ])
+      .optional(),
     es: localized,
     en: localized,
   }),

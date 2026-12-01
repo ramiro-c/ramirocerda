@@ -1,0 +1,75 @@
+---
+/**
+ * Short muted loop for a case page. The file only downloads when the figure
+ * nears the viewport, and it never autoplays for visitors who prefer reduced
+ * motion: they get the poster and the native controls instead.
+ */
+interface Props {
+  media: { src: string; poster: string; width: number; height: number };
+  label: string;
+}
+const { media, label } = Astro.props;
+---
+
+<figure class="pvideo">
+  <video
+    data-pvideo
+    data-src={media.src}
+    poster={media.poster}
+    width={media.width}
+    height={media.height}
+    muted
+    loop
+    playsinline
+    preload="none"
+    aria-label={label}
+  ></video>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLVideoElement>("[data-pvideo]").forEach((video) => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const load = () => {
+      if (!video.src) video.src = video.dataset.src ?? "";
+    };
+    if (reduced) {
+      video.controls = true;
+      video.addEventListener("play", load, { once: true });
+      video.preload = "none";
+      load();
+      return;
+    }
+    if (!("IntersectionObserver" in window)) {
+      load();
+      video.play().catch(() => (video.controls = true));
+      return;
+    }
+    new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            load();
+            video.play().catch(() => (video.controls = true));
+          } else if (!video.paused) {
+            video.pause();
+          }
+        }
+      },
+      { rootMargin: "200px 0px", threshold: 0.25 },
+    ).observe(video);
+  });
+</script>
+
+<style>
+  .pvideo {
+    margin: var(--space-400) 0 0;
+  }
+  .pvideo video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+  }
+</style>

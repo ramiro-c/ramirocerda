@@ -3,6 +3,8 @@ import { getCollection } from "astro:content";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import SiteHeader from "../../../components/SiteHeader.astro";
 import SiteFooter from "../../../components/SiteFooter.astro";
+import OrchestratorRun from "../../../components/OrchestratorRun.astro";
+import ProjectVideo from "../../../components/ProjectVideo.astro";
 import { getLocalizedPath, useTranslations } from "../../../i18n/utils";
 
 export async function getStaticPaths() {
@@ -74,6 +76,9 @@ const links = [
     </p>
 
     <p class="summary body-3">{data.summary}</p>
+
+    {project.data.media?.kind === "orchestrator-run" && <OrchestratorRun lang={lang} />}
+    {project.data.media?.kind === "video" && <ProjectVideo media={project.data.media} label={data.title} />}
 
     <section class="section">
       <p class="section-label caption-3">{t("project.problem")}</p>
