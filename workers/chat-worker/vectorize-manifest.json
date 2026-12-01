@@ -1,12 +1,12 @@
 {
   "index": "botardo-kb",
   "embeddingModel": "@cf/baai/bge-m3",
-  "generatedAt": "2026-11-25T17:18:20.475Z",
+  "generatedAt": "2026-12-01T13:20:58.632Z",
   "sources": {
     "kb": 13,
     "notes": 42,
     "projects": 32,
-    "site": 58
+    "site": 60
   },
   "ids": [
     "kb-caso-insignia-en-ldp-motor-de-busqueda-de-jugado-5fac6dfb",
@@ -110,9 +110,10 @@
     "site-home-avellana-app-para-comprar-ropa-en-av-avella-4b8cc7b3",
     "site-home-before-you-write-1a1738d3",
     "site-home-before-you-write-2409ff2c",
+    "site-home-en-que-ando-155adb73",
     "site-home-got-something-to-build-or-something-to-fix-fdc9baa0",
-    "site-home-intro-0993f9ea",
-    "site-home-intro-ca3fb511",
+    "site-home-intro-5b46a4e0",
+    "site-home-intro-e05d3b89",
     "site-home-kano-studio-landing-and-interactive-diagnos-bc560b89",
     "site-home-kano-studio-landing-y-diagnostico-interacti-4fcc8e83",
     "site-home-ldp-copilot-asistente-de-producto-99ae4033",
@@ -124,6 +125,7 @@
     "site-home-products-in-production-59949592",
     "site-home-tenes-algo-para-construir-o-para-arreglar-70c34578",
     "site-home-try-an-agent-i-built-301ab560",
+    "site-home-what-i-m-working-on-cffbb211",
     "site-notes-intro-08c7638e",
     "site-notes-intro-c9bc0b5b",
     "site-work-ai-systems-bfd27063",
