@@ -170,7 +170,6 @@ const faqSchema = {
               {item.name}
             </a>
           )}
-          <span class:list={["now-status caption-4", `is-${item.cadence}`]}>{c.now.cadence[item.cadence]}</span>
         </p>
         <p class="now-note body-5">{item.note}</p>
       </li>
@@ -605,28 +604,6 @@ const faqSchema = {
   }
   .now-name:hover {
     text-decoration-color: currentColor;
-  }
-  .now-status {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-50);
-    color: var(--muted-2);
-    white-space: nowrap;
-  }
-  .now-status::before {
-    content: "";
-    width: 6px;
-    height: 6px;
-    border-radius: var(--radius-full);
-    border: 1px solid currentColor;
-  }
-  .now-status.is-daily::before {
-    border-color: var(--accent);
-    background: var(--accent);
-  }
-  .now-status.is-sometimes::before {
-    border-color: var(--muted);
-    background: var(--muted);
   }
   .now-note {
     margin: 0;
