@@ -6,6 +6,8 @@ order: 7
 track: "ai-systems"
 tags: ["Python", "LangGraph", "Multi-Agent", "Tavily"]
 repo: https://github.com/ramiro-c/orquestador-langgraph
+media:
+  kind: orchestrator-run
 es:
   title: "Orquestador multi-agente con LangGraph"
   summary: "Supervisor jerárquico armado a mano en LangGraph: un researcher busca con Tavily, un analyst puntúa sentimiento, el supervisor decide si falta alguien y un writer cierra el brief. Cada salto condicional se lee como código."

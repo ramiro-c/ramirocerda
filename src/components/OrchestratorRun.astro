@@ -1,0 +1,467 @@
+---
+/**
+ * Interactive diagram of the orquestador-langgraph graph, replaying one real
+ * run hop by hop. The hops and messages come from the run recorded in the
+ * repo's docs/demo-orquestador.mov (traces/delegation.json); long messages are
+ * cut where the recording cuts them. Without JS the full trace shows as a list.
+ */
+import type { Lang } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const copy = {
+  es: {
+    label: "La corrida, paso a paso",
+    query: "Consulta",
+    play: "Reproducir la corrida",
+    replay: "Reproducir de nuevo",
+    pause: "Pausar",
+    source: "Hops y mensajes de una corrida real (traces/delegation.json).",
+    roles: {
+      supervisor: "Router: lee el estado y elige researcher, analyst o FINISH. Una rúbrica dura corrige al LLM.",
+      researcher: "Busca fuentes con Tavily y escribe research_notes.",
+      analyst: "Puntúa el sentimiento de las notas: label y score.",
+      writer: "Cierra la corrida y escribe el brief en output.md.",
+    },
+  },
+  en: {
+    label: "The run, step by step",
+    query: "Query",
+    play: "Replay the run",
+    replay: "Replay again",
+    pause: "Pause",
+    source: "Hops and messages from a real run (traces/delegation.json).",
+    roles: {
+      supervisor: "Router: reads the state and picks researcher, analyst or FINISH. A hard rubric corrects the LLM.",
+      researcher: "Searches sources with Tavily and writes research_notes.",
+      analyst: "Scores the sentiment of the notes: label and score.",
+      writer: "Closes the run and writes the brief to output.md.",
+    },
+  },
+}[lang];
+
+// The run is shown in its original language (Spanish): it is a trace, not copy.
+const query = "Quiero que me des las noticias sobre Grok Bot vs Hermes Agent Bot";
+const hops = [
+  {
+    node: "supervisor",
+    edge: "start-supervisor",
+    route: "researcher",
+    text: "Las notas de investigación están vacías, se necesita recopilar información.",
+  },
+  {
+    node: "researcher",
+    edge: "supervisor-researcher",
+    text: "Aquí tienes un brief con los hechos sobre Grok Bot vs Hermes Agent Bot…",
+  },
+  {
+    node: "supervisor",
+    edge: "researcher-supervisor",
+    route: "analyst",
+    text: "Las notas de investigación están completas y el análisis está vacío…",
+  },
+  {
+    node: "analyst",
+    edge: "supervisor-analyst",
+    text: "El sentimiento general es positivo con un score de 0.368.",
+  },
+  {
+    node: "supervisor",
+    edge: "analyst-supervisor",
+    route: "FINISH",
+    text: "Las notas de investigación están completas y el análisis incluye un label y un score…",
+  },
+  {
+    node: "writer",
+    edge: "supervisor-writer",
+    text: "Brief escrito en output.md",
+  },
+] as const;
+
+const nodes = [
+  { id: "supervisor", x: 200, y: 112, w: 176 },
+  { id: "researcher", x: 84, y: 244, w: 148 },
+  { id: "analyst", x: 316, y: 244, w: 148 },
+  { id: "writer", x: 200, y: 376, w: 148 },
+] as const;
+const H = 48;
+---
+
+<figure class="orch" data-orch>
+  <figcaption class="orch-head">
+    <span class="orch-label caption-3">{copy.label}</span>
+    <button class="orch-play body-5" type="button" data-orch-play hidden>
+      {copy.play}
+    </button>
+  </figcaption>
+
+  <div class="orch-body">
+    <svg class="orch-svg" viewBox="0 0 400 470" role="img" aria-label={copy.label}>
+      <defs>
+        <marker id="orch-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M0 0 8 4 0 8z" fill="context-stroke"></path>
+        </marker>
+      </defs>
+
+      <g class="edges" fill="none" stroke-width="1.5">
+        <path data-edge="start-supervisor" d="M200 34 V86"></path>
+        <path data-edge="supervisor-researcher" d="M150 136 C 120 170, 92 190, 88 218"></path>
+        <path data-edge="researcher-supervisor" d="M118 220 C 132 190, 160 170, 172 138"></path>
+        <path data-edge="supervisor-analyst" d="M250 136 C 280 170, 308 190, 312 218"></path>
+        <path data-edge="analyst-supervisor" d="M282 220 C 268 190, 240 170, 228 138"></path>
+        <path data-edge="supervisor-writer" d="M200 138 V350"></path>
+        <path data-edge="writer-output" d="M200 402 V432"></path>
+      </g>
+
+      <g class="edge-labels caption-5">
+        <text x="208" y="306">
+          FINISH
+        </text>
+      </g>
+
+      <circle class="start" cx="200" cy="24" r="8"></circle>
+      <text class="tiny" x="214" y="28">
+        START
+      </text>
+
+      {nodes.map((n) => (
+        <g class="node" data-node={n.id} tabindex="0" role="button" aria-label={`${n.id}: ${copy.roles[n.id]}`}>
+          <rect x={n.x - n.w / 2} y={n.y - H / 2} width={n.w} height={H} rx="6" />
+          <text x={n.x} y={n.y + 5} text-anchor="middle">
+            {n.id}
+          </text>
+        </g>
+      ))}
+
+      <g class="doc" data-node="output">
+        <rect x="150" y="436" width="100" height="28" rx="4"></rect>
+        <text x="200" y="455" text-anchor="middle">
+          output.md
+        </text>
+      </g>
+    </svg>
+
+    <div class="orch-side">
+      <p class="orch-query body-5">
+        <span class="mono caption-4">{copy.query}</span>
+        {query}
+      </p>
+      <ol class="orch-log">
+        {hops.map((hop, i) => (
+          <li class="hop" data-hop={i}>
+            <span class="hop-node mono caption-4">
+              {hop.node}
+              {"route" in hop && <span class="hop-route"> → {hop.route}</span>}
+            </span>
+            <span class="hop-text body-5">{hop.text}</span>
+          </li>
+        ))}
+      </ol>
+      <p class="orch-role body-5" data-orch-role aria-live="polite"></p>
+      <p class="orch-source caption-5">{copy.source}</p>
+    </div>
+  </div>
+
+  <script
+    type="application/json"
+    data-orch-data
+    set:html={JSON.stringify({
+      hops: hops.map((h) => ({ node: h.node, edge: h.edge })),
+      roles: copy.roles,
+      play: copy.play,
+      replay: copy.replay,
+      pause: copy.pause,
+    })}
+  />
+</figure>
+
+<script>
+  type Data = {
+    hops: Array<{ node: string; edge: string }>;
+    roles: Record<string, string>;
+    play: string;
+    replay: string;
+    pause: string;
+  };
+
+  document.querySelectorAll<HTMLElement>("[data-orch]").forEach((root) => {
+    const raw = root.querySelector("[data-orch-data]")?.textContent;
+    if (!raw) return;
+    const data = JSON.parse(raw) as Data;
+    const button = root.querySelector<HTMLButtonElement>("[data-orch-play]");
+    const role = root.querySelector<HTMLElement>("[data-orch-role]");
+    const hops = [...root.querySelectorAll<HTMLElement>("[data-hop]")];
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let step = -1;
+    let timer: ReturnType<typeof setInterval> | undefined;
+
+    const clear = () => {
+      root.querySelectorAll(".is-active, .is-done").forEach((el) => el.classList.remove("is-active", "is-done"));
+    };
+
+    const show = (i: number) => {
+      clear();
+      data.hops.forEach((hop, j) => {
+        if (j > i) return;
+        const state = j === i ? "is-active" : "is-done";
+        root.querySelector(`[data-edge="${hop.edge}"]`)?.classList.add(state);
+        hops[j]?.classList.add(state);
+      });
+      const current = data.hops[i];
+      if (current) {
+        root.querySelector(`[data-node="${current.node}"]`)?.classList.add("is-active");
+        if (role) role.textContent = data.roles[current.node] ?? "";
+      }
+      if (i === data.hops.length - 1) {
+        root.querySelector('[data-edge="writer-output"]')?.classList.add("is-active");
+        root.querySelector('[data-node="output"]')?.classList.add("is-active");
+      }
+    };
+
+    const stop = () => {
+      clearInterval(timer);
+      timer = undefined;
+      if (button) button.textContent = step >= data.hops.length - 1 ? data.replay : data.play;
+    };
+
+    const play = () => {
+      if (step >= data.hops.length - 1) step = -1;
+      root.classList.add("is-playing");
+      if (button) button.textContent = data.pause;
+      const tick = () => {
+        step += 1;
+        show(step);
+        if (step >= data.hops.length - 1) stop();
+      };
+      tick();
+      timer = setInterval(tick, reduced ? 2600 : 1900);
+    };
+
+    if (button) {
+      button.hidden = false;
+      button.addEventListener("click", () => (timer ? stop() : play()));
+    }
+
+    // Clicking a hop in the log jumps there; clicking a node explains its role.
+    hops.forEach((el, i) => {
+      el.addEventListener("click", () => {
+        stop();
+        root.classList.add("is-playing");
+        step = i;
+        show(i);
+        if (button) button.textContent = i >= data.hops.length - 1 ? data.replay : data.play;
+      });
+    });
+    root.querySelectorAll<SVGGElement>(".node").forEach((el) => {
+      const explain = () => {
+        if (role) role.textContent = data.roles[el.dataset.node ?? ""] ?? "";
+      };
+      el.addEventListener("click", explain);
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          explain();
+        }
+      });
+    });
+
+    // Start once, when the figure scrolls into view.
+    if ("IntersectionObserver" in window && !reduced) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            io.disconnect();
+            if (step === -1) play();
+          }
+        },
+        { threshold: 0.5 },
+      );
+      io.observe(root);
+    }
+  });
+</script>
+
+<style>
+  .orch {
+    margin: var(--space-400) 0 0;
+    padding: var(--space-300);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+  }
+  .orch-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-100);
+    margin-bottom: var(--space-200);
+  }
+  .orch-label {
+    color: var(--muted-2);
+  }
+  .orch-play {
+    min-height: 36px;
+    padding: var(--space-50) var(--space-200);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-full);
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    transition: border-color var(--dur-color) var(--ease-out);
+  }
+  .orch-play:hover {
+    border-color: var(--accent);
+  }
+  .orch-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-300);
+  }
+  @media (min-width: 760px) {
+    .orch-body {
+      grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+  .orch-svg {
+    display: block;
+    width: 100%;
+    max-width: 22rem;
+    height: auto;
+    margin: 0 auto;
+    font-family: var(--font-mono);
+    color: var(--border-strong);
+  }
+
+  /* Graph */
+  .edges path {
+    stroke: var(--border-strong);
+    marker-end: url(#orch-arrow);
+    transition: stroke var(--dur-color) var(--ease-out);
+  }
+  .edges path.is-done {
+    stroke: var(--muted-2);
+  }
+  .edges path.is-active {
+    stroke: var(--accent);
+    stroke-dasharray: 6 5;
+    animation: orch-flow 0.9s linear infinite;
+  }
+  @keyframes orch-flow {
+    to {
+      stroke-dashoffset: -22;
+    }
+  }
+  .edge-labels text,
+  .tiny {
+    fill: var(--muted-2);
+    font-size: 11px;
+  }
+  .start {
+    fill: var(--muted-2);
+  }
+  .node rect,
+  .doc rect {
+    fill: var(--bg);
+    stroke: var(--border-strong);
+    stroke-width: 1;
+    transition:
+      stroke var(--dur-color) var(--ease-out),
+      fill var(--dur-color) var(--ease-out);
+  }
+  .node text,
+  .doc text {
+    fill: var(--text);
+    font-size: 14px;
+  }
+  .doc text {
+    fill: var(--muted);
+    font-size: 12px;
+  }
+  .node {
+    cursor: pointer;
+    outline: none;
+  }
+  .node:focus-visible rect {
+    stroke: var(--text);
+    stroke-width: 2;
+  }
+  .node.is-active rect,
+  .doc.is-active rect {
+    stroke: var(--accent);
+    stroke-width: 2;
+    fill: color-mix(in srgb, var(--accent) 14%, var(--bg));
+  }
+
+  /* Log */
+  .orch-query {
+    margin: 0 0 var(--space-200);
+    color: var(--text);
+  }
+  .orch-query .mono {
+    display: block;
+    margin-bottom: var(--space-25);
+    color: var(--muted-2);
+  }
+  .orch-log {
+    display: grid;
+    gap: var(--space-75);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .hop {
+    display: grid;
+    gap: var(--space-25);
+    padding: var(--space-75) var(--space-100);
+    border-left: 2px solid var(--border);
+    cursor: pointer;
+    transition:
+      opacity var(--dur-color) var(--ease-out),
+      border-color var(--dur-color) var(--ease-out);
+  }
+  .hop-node {
+    color: var(--muted);
+  }
+  .hop-route {
+    color: var(--muted-2);
+  }
+  .hop-text {
+    color: var(--muted);
+  }
+  /* While replaying, hops not reached yet fade out. Without JS everything shows. */
+  .is-playing .hop {
+    opacity: 0.3;
+  }
+  .is-playing .hop.is-done {
+    opacity: 0.75;
+  }
+  .is-playing .hop.is-active {
+    opacity: 1;
+    border-left-color: var(--accent);
+  }
+  .hop.is-active .hop-node,
+  .hop.is-active .hop-text {
+    color: var(--text);
+  }
+  .orch-role {
+    min-height: 2.6em;
+    margin: var(--space-200) 0 0;
+    color: var(--accent-text);
+  }
+  .orch-source {
+    margin: var(--space-100) 0 0;
+    color: var(--muted-2);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .edges path.is-active {
+      animation: none;
+      stroke-dasharray: none;
+    }
+  }
+</style>
