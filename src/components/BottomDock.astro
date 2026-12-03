@@ -23,7 +23,7 @@ const copy = landing[lang];
 ---
 
 <div class="dock" id="bottomDock">
-  <div class="dock-notice" id="storageNotice" role="region" aria-label={copy.notice.link} hidden>
+  <div class="dock-notice" id="storageNotice" role="region" aria-label={copy.notice.link}>
     <p class="body-6">
       {copy.notice.text}
       <a href={getLocalizedPath(lang, "/privacy/")}>{copy.notice.link}</a>
@@ -64,6 +64,8 @@ const copy = landing[lang];
     align-items: center;
     justify-content: space-between;
     gap: var(--space-200);
+    /* Tall enough for wrapped copy after the web font loads (no dock growth). */
+    min-height: 4.75rem;
     /* A compact card in the corner, not a full width bar. A bar that spans the
        viewport reads as part of the layout and covers whatever is under it on
        every scroll position, which is what made it feel intrusive. */
@@ -87,6 +89,7 @@ const copy = landing[lang];
       max-width: none;
       margin: 0 var(--space-200) var(--botardo-gutter);
       padding: var(--space-100) var(--space-200);
+      min-height: 7.5rem;
     }
     .dock-dismiss {
       align-self: flex-end;
@@ -192,18 +195,16 @@ const copy = landing[lang];
 
   function publishOffset() {
     if (!dock) return;
-    // On desktop the CTA floats, so only the notice takes vertical space.
-    const noticeHeight = notice && !notice.hidden ? notice.offsetHeight : 0;
+    // The notice is fixed over the hero; only the persistent mobile bar needs body padding.
     const barHeight = bar && !desktop.matches ? bar.offsetHeight : 0;
     const root = document.documentElement.style;
-    root.setProperty("--dock-offset", `${noticeHeight + barHeight}px`);
-    root.setProperty("--dock-bar-offset", `${barHeight}px`);
-  }
-
-  try {
-    if (notice && !localStorage.getItem(STORAGE_KEYS.noticeDismissed)) notice.hidden = false;
-  } catch {
-    // Storage blocked: nothing is stored, so there is nothing to disclose.
+    if (desktop.matches) {
+      root.setProperty("--dock-offset", "0px");
+      root.setProperty("--dock-bar-offset", "0px");
+    } else if (barHeight) {
+      root.setProperty("--dock-bar-offset", `${barHeight}px`);
+      root.setProperty("--dock-offset", `${barHeight}px`);
+    }
   }
 
   notice?.querySelector("[data-dismiss-notice]")?.addEventListener("click", () => {
@@ -212,7 +213,7 @@ const copy = landing[lang];
     } catch {
       // ignore
     }
-    notice.hidden = true;
+    document.documentElement.setAttribute("data-notice-dismissed", "");
     publishOffset();
   });
 

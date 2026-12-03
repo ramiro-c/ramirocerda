@@ -2,10 +2,14 @@
    Every visual value in the site resolves through this file. Never invent a
    font size, spacing step, radius or duration outside these tokens. */
 
+@import "./font-fallbacks.css";
+@import "@fontsource-variable/geist/index.css";
+@import "@fontsource-variable/geist-mono/index.css";
+
 :root {
   /* S1 Typeface. One primary face. Mono only for code, data, numeric UI. */
-  --font-sans: "Geist", system-ui, -apple-system, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, "SF Mono", monospace;
+  --font-sans: "Geist", "Geist Fallback", system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, "SF Mono", monospace;
 
   /* Dark theme surfaces. Flat only: no background gradients anywhere.
      Palette is the skill's approved dark set (B4). The page sits on the
@@ -95,10 +99,12 @@
   --z-overlay: 1002;
   /* Height of the fixed bottom dock (notice + mobile bar), set by JS. Only the
      page padding uses it. */
+  /* Body padding under the fixed mobile dock bar (refined by JS if it differs). */
   --dock-offset: 0px;
   /* Height of the persistent mobile CTA bar only (0 on desktop), set by JS.
      Botardo anchors to this, never to the dismissible notice, so it stays put. */
   --dock-bar-offset: 0px;
+  --dock-bar-height: calc(var(--space-100) * 2 + 24px + 1px + env(safe-area-inset-bottom, 0px));
   /* Botardo's launcher footprint, shared with the dock so the notice reserves
      the bubble's corner instead of pushing it. */
   --botardo-size: 58px;
@@ -114,6 +120,7 @@
 
 html {
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
   /* The hero bleeds to the viewport edges with 100vw. Clip, not hidden, so the
      page never grows a horizontal scrollbar and sticky still works, because clip
      does not create a scroll container. */
@@ -391,6 +398,23 @@ html:not([data-returning]) .returning-only {
   display: none !important;
 }
 
+/* Primary CTA: both labels occupy the wider cell so the button never resizes. */
+.cta-label-stack {
+  display: inline-grid;
+  text-align: center;
+}
+.cta-label-stack > * {
+  grid-area: 1 / 1;
+}
+.cta-primary .cta-label-stack > .first-visit-only,
+.cta-primary .cta-label-stack > .returning-only {
+  display: block !important;
+}
+html[data-returning] .cta-primary .cta-label-stack .first-visit-only,
+html:not([data-returning]) .cta-primary .cta-label-stack .returning-only {
+  visibility: hidden;
+}
+
 /* Scroll reveal: once, rise 32px, base curve. JS adds .is-visible. */
 .reveal {
   opacity: 0;
@@ -419,6 +443,23 @@ main#main {
   main#main {
     padding-top: var(--space-700);
   }
+}
+
+@media (max-width: 767.98px) {
+  :root {
+    --dock-bar-offset: var(--dock-bar-height);
+    --dock-offset: var(--dock-bar-height);
+  }
+}
+
+html[data-notice-dismissed] #storageNotice {
+  display: none !important;
+}
+
+/* Reserve space before the client replaces ```mermaid blocks with SVG. */
+pre[data-language="mermaid"] {
+  min-height: 12rem;
+  margin: var(--space-300) 0;
 }
 
 @media (prefers-reduced-motion: reduce) {

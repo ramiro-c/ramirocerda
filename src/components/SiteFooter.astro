@@ -33,7 +33,13 @@ const year = new Date().getFullYear();
       data-label={t("footer.copyEmail")}
       data-done={t("footer.copied")}
     >
-      {t("footer.copyEmail")}
+      <span class="label-stack" aria-hidden="true">
+        <span data-copy-label>{t("footer.copyEmail")}</span>
+        <span data-copy-done class="is-inactive">
+          {t("footer.copied")}
+        </span>
+      </span>
+      <span class="sr-only">{t("footer.copyEmail")}</span>
     </button>
     <span class="sr-only" aria-live="polite" data-copy-status></span>
     <span aria-hidden="true">·</span>
@@ -46,7 +52,9 @@ const year = new Date().getFullYear();
   // and a mailto link does nothing for them.
   const button = document.querySelector<HTMLButtonElement>("[data-copy-email]");
   const status = document.querySelector<HTMLElement>("[data-copy-status]");
-  if (button && navigator.clipboard) {
+  const defaultLabel = button?.querySelector<HTMLElement>("[data-copy-label]");
+  const doneLabel = button?.querySelector<HTMLElement>("[data-copy-done]");
+  if (button && defaultLabel && doneLabel && navigator.clipboard) {
     let timer: ReturnType<typeof setTimeout> | undefined;
     button.addEventListener("click", async () => {
       try {
@@ -54,11 +62,13 @@ const year = new Date().getFullYear();
       } catch {
         return;
       }
-      button.textContent = button.dataset.done ?? "";
+      defaultLabel.classList.add("is-inactive");
+      doneLabel.classList.remove("is-inactive");
       if (status) status.textContent = button.dataset.done ?? "";
       clearTimeout(timer);
       timer = setTimeout(() => {
-        button.textContent = button.dataset.label ?? "";
+        defaultLabel.classList.remove("is-inactive");
+        doneLabel.classList.add("is-inactive");
         if (status) status.textContent = "";
       }, 2000);
     });
@@ -101,6 +111,15 @@ const year = new Date().getFullYear();
     text-underline-offset: 0.15em;
     cursor: pointer;
     transition: color var(--dur-color) var(--ease-out);
+  }
+  .label-stack {
+    display: inline-grid;
+  }
+  .label-stack > * {
+    grid-area: 1 / 1;
+  }
+  .label-stack > .is-inactive {
+    visibility: hidden;
   }
   .copy-email:hover {
     color: var(--text);

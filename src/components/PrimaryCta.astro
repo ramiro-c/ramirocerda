@@ -29,8 +29,10 @@ const copy = landing[lang].cta;
     data-cta-id="primary"
     data-cta-position={position}
   >
-    <span class="first-visit-only">{copy.primary}</span>
-    <span class="returning-only">{copy.primaryReturning}</span>
+    <span class="cta-label-stack">
+      <span class="first-visit-only">{copy.primary}</span>
+      <span class="returning-only">{copy.primaryReturning}</span>
+    </span>
   </a>
 ) : (
   <button
@@ -41,8 +43,10 @@ const copy = landing[lang].cta;
     data-cta-id="primary"
     data-cta-position={position}
   >
-    <span class="first-visit-only">{copy.primary}</span>
-    <span class="returning-only">{copy.primaryReturning}</span>
+    <span class="cta-label-stack">
+      <span class="first-visit-only">{copy.primary}</span>
+      <span class="returning-only">{copy.primaryReturning}</span>
+    </span>
   </button>
 )}
 
