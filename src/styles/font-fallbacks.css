@@ -1,0 +1,29 @@
+/* Matched fallbacks for Geist (fontaine, geist-latin wght-normal). Stops layout
+   reflow when the web font swaps in. Values are generated, not guessed. */
+
+@font-face {
+  font-family: "Geist Fallback";
+  src:
+    local("Segoe UI"), local("Segoe UI Regular"), local("SegoeUI-Regular"), local("Roboto"), local("Roboto Regular"),
+    local("Roboto-Regular"), local("Helvetica Neue"), local("Helvetica Neue Regular"), local("HelveticaNeue-Regular"),
+    local("Cantarell"), local("Cantarell Regular"), local("Cantarell-Regular"), local("Ubuntu"),
+    local("Ubuntu Regular"), local("Ubuntu-Regular"), local("Noto Sans"), local("Noto Sans Regular"),
+    local("NotoSans-Regular");
+  size-adjust: 100%;
+  ascent-override: 100.5%;
+  descent-override: 29.5%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Geist Mono Fallback";
+  src:
+    local("Courier New"), local("Courier New Regular"), local("CourierNew-Regular"), local("Cousine"),
+    local("Cousine Regular"), local("Cousine-Regular"), local("Liberation Mono"), local("Liberation Mono Regular"),
+    local("LiberationMono-Regular"), local("DejaVu Sans Mono"), local("DejaVu Sans Mono Regular"),
+    local("DejaVuSansMono-Regular"), local("Menlo"), local("Menlo Regular"), local("Menlo-Regular");
+  size-adjust: 100%;
+  ascent-override: 100.5%;
+  descent-override: 29.5%;
+  line-gap-override: 0%;
+}
