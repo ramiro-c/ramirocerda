@@ -263,7 +263,9 @@ const offer = landing[lang].botardoOffer;
     document.body.style.top = "";
     document.body.style.left = "";
     document.body.style.right = "";
-    window.scrollTo(0, savedScrollY);
+    // html has scroll-behavior: smooth; restoring must be instant or the page
+    // visibly scrolls back from the top after closing.
+    window.scrollTo({ top: savedScrollY, behavior: "instant" });
     scrollLocked = false;
   }
 
