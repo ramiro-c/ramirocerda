@@ -172,8 +172,10 @@ const notes = (await getCollection("notes"))
     color: var(--text);
     transition: color var(--dur-color) var(--ease-out);
   }
-  .pj-rail li a:hover .pj-title {
-    color: var(--accent-text);
+  @media (hover: hover) and (pointer: fine) {
+    .pj-rail li a:hover .pj-title {
+      color: var(--accent-text);
+    }
   }
   .pj-meta {
     color: var(--muted-2);
@@ -197,8 +199,10 @@ const notes = (await getCollection("notes"))
     color: var(--text);
     transition: color var(--dur-color) var(--ease-out);
   }
-  .note-rail li a:hover .note-title {
-    color: var(--accent-text);
+  @media (hover: hover) and (pointer: fine) {
+    .note-rail li a:hover .note-title {
+      color: var(--accent-text);
+    }
   }
   .date {
     color: var(--muted-2);
@@ -245,8 +249,10 @@ const notes = (await getCollection("notes"))
       color var(--dur-color) var(--ease-out),
       transform var(--dur-color) var(--ease-out);
   }
-  .more-link:hover {
-    color: var(--accent-text);
+  @media (hover: hover) and (pointer: fine) {
+    .more-link:hover {
+      color: var(--accent-text);
+    }
   }
   .more-link:active {
     transform: scale(0.98);

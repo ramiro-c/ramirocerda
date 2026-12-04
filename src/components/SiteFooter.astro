@@ -121,8 +121,10 @@ const year = new Date().getFullYear();
   .label-stack > .is-inactive {
     visibility: hidden;
   }
-  .copy-email:hover {
-    color: var(--text);
+  @media (hover: hover) and (pointer: fine) {
+    .copy-email:hover {
+      color: var(--text);
+    }
   }
   .sr-only {
     position: absolute;
@@ -133,8 +135,10 @@ const year = new Date().getFullYear();
     white-space: nowrap;
   }
 
-  .footer-links a:hover {
-    color: var(--text);
+  @media (hover: hover) and (pointer: fine) {
+    .footer-links a:hover {
+      color: var(--text);
+    }
   }
   .footer-links a:active {
     transform: scale(0.98);

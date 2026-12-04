@@ -223,8 +223,10 @@ const links = [
     text-underline-offset: 0.15em;
     transition: color var(--dur-color) var(--ease-out);
   }
-  .links a:hover {
-    color: var(--accent-text);
+  @media (hover: hover) and (pointer: fine) {
+    .links a:hover {
+      color: var(--accent-text);
+    }
   }
   .crumb {
     display: inline-block;
@@ -234,8 +236,10 @@ const links = [
       color var(--dur-color) var(--ease-out),
       transform var(--dur-color) var(--ease-out);
   }
-  .crumb:hover {
-    color: var(--accent-text);
+  @media (hover: hover) and (pointer: fine) {
+    .crumb:hover {
+      color: var(--accent-text);
+    }
   }
   .crumb:active {
     transform: scale(0.98);
@@ -261,8 +265,10 @@ const links = [
   .related-list li a:active {
     transform: scale(0.98);
   }
-  .related-list li a:hover .rel-title {
-    color: var(--accent-text);
+  @media (hover: hover) and (pointer: fine) {
+    .related-list li a:hover .rel-title {
+      color: var(--accent-text);
+    }
   }
   .rel-date {
     grid-column: 1;

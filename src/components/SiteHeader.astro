@@ -101,8 +101,10 @@ const isCurrent = (href: string) => path === href || path === href.replace(/\/$/
     padding: var(--space-25) var(--space-75);
     transition: color var(--dur-color) var(--ease-out);
   }
-  .brand:hover {
-    color: var(--accent-text);
+  @media (hover: hover) and (pointer: fine) {
+    .brand:hover {
+      color: var(--accent-text);
+    }
   }
   .nav-links {
     display: flex;
@@ -119,9 +121,11 @@ const isCurrent = (href: string) => path === href || path === href.replace(/\/$/
       background-color var(--dur-color) var(--ease-out),
       transform var(--dur-color) var(--ease-out);
   }
-  .nav-link:hover {
-    color: var(--text);
-    background: var(--surface-2);
+  @media (hover: hover) and (pointer: fine) {
+    .nav-link:hover {
+      color: var(--text);
+      background: var(--surface-2);
+    }
   }
   .nav-link:active {
     transform: scale(0.98);

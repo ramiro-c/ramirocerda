@@ -263,8 +263,10 @@ const labels = {
   .role {
     transition: color var(--dur-color) var(--ease-out);
   }
-  .d-rows li:hover .role {
-    color: var(--accent-text);
+  @media (hover: hover) and (pointer: fine) {
+    .d-rows li:hover .role {
+      color: var(--accent-text);
+    }
   }
   .d-skills {
     margin-top: var(--space-700);

@@ -399,9 +399,13 @@ const faqSchema = {
     text-underline-offset: 0.2em;
     transition: color var(--dur-color) var(--ease-out);
   }
-  .hero-credit-link:hover,
   .hero-credit-link:focus-visible {
     color: var(--text);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .hero-credit-link:hover {
+      color: var(--text);
+    }
   }
   .hero-credit-sep {
     margin: 0 var(--space-50);
@@ -602,8 +606,10 @@ const faqSchema = {
     cursor: pointer;
     transition: text-decoration-color var(--dur-color) var(--ease-out);
   }
-  .now-name:hover {
-    text-decoration-color: currentColor;
+  @media (hover: hover) and (pointer: fine) {
+    .now-name:hover {
+      text-decoration-color: currentColor;
+    }
   }
   .now-note {
     margin: 0;
@@ -670,11 +676,15 @@ const faqSchema = {
     color: var(--bg);
     border-color: var(--text);
   }
-  .prompt-chip:hover {
-    background: var(--surface-2);
+  @media (hover: hover) and (pointer: fine) {
+    .prompt-chip:hover {
+      background: var(--surface-2);
+    }
   }
-  .cta-secondary:hover {
-    background: var(--muted);
+  @media (hover: hover) and (pointer: fine) {
+    .cta-secondary:hover {
+      background: var(--muted);
+    }
   }
   .cta-secondary:active,
   .prompt-chip:active {
@@ -707,16 +717,20 @@ const faqSchema = {
     border-bottom: 1px solid var(--border);
     transition: background-color var(--dur-color) var(--ease-out);
   }
-  .case:hover {
-    background-color: var(--surface);
+  @media (hover: hover) and (pointer: fine) {
+    .case:hover {
+      background-color: var(--surface);
+    }
   }
   .case-num {
     padding-top: var(--space-50);
     color: var(--muted-2);
     transition: color var(--dur-color) var(--ease-out);
   }
-  .case:hover .case-num {
-    color: var(--accent-text);
+  @media (hover: hover) and (pointer: fine) {
+    .case:hover .case-num {
+      color: var(--accent-text);
+    }
   }
   .case-main {
     display: flex;

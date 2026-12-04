@@ -165,8 +165,10 @@ const groups = trackIds
   .title {
     transition: color var(--dur-color) var(--ease-out);
   }
-  .cat a:hover .title {
-    color: var(--accent-text);
+  @media (hover: hover) and (pointer: fine) {
+    .cat a:hover .title {
+      color: var(--accent-text);
+    }
   }
   .summary {
     max-width: 52ch;
@@ -194,10 +196,15 @@ const groups = trackIds
       opacity var(--dur-color) var(--ease-out),
       transform var(--dur-move) var(--ease-out);
   }
-  .cat a:hover .go,
   .cat a:focus-within .go {
     opacity: 1;
     transform: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .cat a:hover .go {
+      opacity: 1;
+      transform: none;
+    }
   }
   @media (max-width: 720px) {
     .work h1 {

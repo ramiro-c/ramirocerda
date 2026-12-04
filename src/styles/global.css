@@ -121,10 +121,27 @@
 html {
   scroll-behavior: smooth;
   scrollbar-gutter: stable;
+  /* Mobile: no gray flash on tap (controls have their own :active) and no
+     font inflation in landscape. */
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
   /* The hero bleeds to the viewport edges with 100vw. Clip, not hidden, so the
      page never grows a horizontal scrollbar and sticky still works, because clip
      does not create a scroll container. */
   overflow-x: clip;
+}
+
+/* Controls answer the tap at once and never select their label on long-press.
+   Body text stays selectable. */
+a,
+button,
+[role="button"] {
+  touch-action: manipulation;
+}
+button,
+[role="button"] {
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 body {
@@ -357,9 +374,11 @@ p {
     background-color var(--dur-color) var(--ease-out);
   touch-action: manipulation;
 }
-.cta-primary:hover {
-  background: var(--accent-hover);
-  transform: translateY(-1px);
+@media (hover: hover) and (pointer: fine) {
+  .cta-primary:hover {
+    background: var(--accent-hover);
+    transform: translateY(-1px);
+  }
 }
 .cta-primary:active {
   transform: scale(0.98);
@@ -388,8 +407,10 @@ p {
   cursor: pointer;
   transition: color var(--dur-color) var(--ease-out);
 }
-.cta-link:hover {
-  color: var(--accent-text);
+@media (hover: hover) and (pointer: fine) {
+  .cta-link:hover {
+    color: var(--accent-text);
+  }
 }
 
 /* Returning visitor swaps (html[data-returning] set before paint in BaseLayout). */
@@ -528,7 +549,7 @@ pre[data-language="mermaid"] {
 .mermaid-overlay-body {
   width: 96vw;
   max-width: 96vw;
-  max-height: 92vh;
+  max-height: 92dvh;
   overflow: auto;
   background: var(--surface);
   padding: var(--space-75);

@@ -209,9 +209,11 @@ const config = {
       color var(--dur-color) var(--ease-out),
       transform var(--dur-color) var(--ease-out);
   }
-  .contact-close:hover {
-    background: var(--text);
-    color: var(--bg);
+  @media (hover: hover) and (pointer: fine) {
+    .contact-close:hover {
+      background: var(--text);
+      color: var(--bg);
+    }
   }
   .contact-close:active {
     transform: scale(0.98);

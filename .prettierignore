@@ -17,3 +17,7 @@ odd/
 docs/
 public/
 *.md
+
+# Third-party agent skills installed with `npx skills` (vendored, never edited here)
+.agents/skills/
+.claude/skills/

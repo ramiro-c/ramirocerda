@@ -137,9 +137,11 @@ const copy = landing[lang];
       color var(--dur-color) var(--ease-out),
       transform var(--dur-color) var(--ease-out);
   }
-  .dock-dismiss:hover {
-    background: var(--text);
-    color: var(--bg);
+  @media (hover: hover) and (pointer: fine) {
+    .dock-dismiss:hover {
+      background: var(--text);
+      color: var(--bg);
+    }
   }
   .dock-dismiss:active {
     transform: scale(0.98);

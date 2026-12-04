@@ -313,8 +313,10 @@ const H = 48;
     cursor: pointer;
     transition: border-color var(--dur-color) var(--ease-out);
   }
-  .orch-play:hover {
-    border-color: var(--accent);
+  @media (hover: hover) and (pointer: fine) {
+    .orch-play:hover {
+      border-color: var(--accent);
+    }
   }
   .orch-body {
     display: grid;
