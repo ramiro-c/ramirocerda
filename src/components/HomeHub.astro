@@ -170,7 +170,7 @@ const notes = (await getCollection("notes"))
   }
   .pj-title {
     color: var(--text);
-    transition: color var(--dur-color) var(--ease-out);
+    transition: color var(--dur-color) ease;
   }
   @media (hover: hover) and (pointer: fine) {
     .pj-rail li a:hover .pj-title {
@@ -197,7 +197,7 @@ const notes = (await getCollection("notes"))
   }
   .note-title {
     color: var(--text);
-    transition: color var(--dur-color) var(--ease-out);
+    transition: color var(--dur-color) ease;
   }
   @media (hover: hover) and (pointer: fine) {
     .note-rail li a:hover .note-title {
@@ -246,8 +246,8 @@ const notes = (await getCollection("notes"))
     text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
     transition:
-      color var(--dur-color) var(--ease-out),
-      transform var(--dur-color) var(--ease-out);
+      color var(--dur-color) ease,
+      transform var(--dur-press) var(--ease-out);
   }
   @media (hover: hover) and (pointer: fine) {
     .more-link:hover {

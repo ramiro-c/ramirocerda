@@ -397,7 +397,7 @@ const faqSchema = {
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
-    transition: color var(--dur-color) var(--ease-out);
+    transition: color var(--dur-color) ease;
   }
   .hero-credit-link:focus-visible {
     color: var(--text);
@@ -604,7 +604,7 @@ const faqSchema = {
     text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
     cursor: pointer;
-    transition: text-decoration-color var(--dur-color) var(--ease-out);
+    transition: text-decoration-color var(--dur-color) ease;
   }
   @media (hover: hover) and (pointer: fine) {
     .now-name:hover {
@@ -667,9 +667,9 @@ const faqSchema = {
     text-align: left;
     cursor: pointer;
     transition:
-      background-color var(--dur-color) var(--ease-out),
-      color var(--dur-color) var(--ease-out),
-      transform var(--dur-color) var(--ease-out);
+      background-color var(--dur-color) ease,
+      color var(--dur-color) ease,
+      transform var(--dur-press) var(--ease-out);
   }
   .cta-secondary {
     background: var(--text);
@@ -715,7 +715,7 @@ const faqSchema = {
     padding: var(--space-400) var(--space-300);
     margin-inline: calc(var(--space-300) * -1);
     border-bottom: 1px solid var(--border);
-    transition: background-color var(--dur-color) var(--ease-out);
+    transition: background-color var(--dur-color) ease;
   }
   @media (hover: hover) and (pointer: fine) {
     .case:hover {
@@ -725,7 +725,7 @@ const faqSchema = {
   .case-num {
     padding-top: var(--space-50);
     color: var(--muted-2);
-    transition: color var(--dur-color) var(--ease-out);
+    transition: color var(--dur-color) ease;
   }
   @media (hover: hover) and (pointer: fine) {
     .case:hover .case-num {

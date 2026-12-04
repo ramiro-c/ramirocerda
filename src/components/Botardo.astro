@@ -377,10 +377,19 @@ const offer = landing[lang].botardoOffer;
     }
     html += escapeHtml(raw.slice(lastIndex));
 
-    html = html.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
-    html = html.replace(/__(.+?)__/g, "<strong>$1</strong>");
-    html = html.replace(/(?<!\w)\*(.+?)\*(?!\w)/g, "<em>$1</em>");
-    html = html.replace(/`(.+?)`/g, "<code>$1</code>");
+    // Inline formatting only outside links: an URL like /agent__evals__harness
+    // must not grow a <strong> inside its href. Markers must hug their text
+    // ("2 * 3 * 4" stays math, not italics).
+    const formatInline = (segment) =>
+      segment
+        .replace(/\*\*(?!\s)(.+?)(?<!\s)\*\*/g, "<strong>$1</strong>")
+        .replace(/(?<![\w_])__(?!\s)(.+?)(?<!\s)__(?![\w_])/g, "<strong>$1</strong>")
+        .replace(/(?<![\w*])\*(?![\s*])(.+?)(?<![\s*])\*(?![\w*])/g, "<em>$1</em>")
+        .replace(/`(.+?)`/g, "<code>$1</code>");
+    html = html
+      .split(/(<a\b[^>]*>.*?<\/a>)/g)
+      .map((part, i) => (i % 2 === 1 ? part : formatInline(part)))
+      .join("");
 
     return html
       .split(/\n\n+/)
@@ -703,9 +712,9 @@ const offer = landing[lang].botardoOffer;
     /* Dark surfaces read elevation through a ring, not a drop shadow. */
     box-shadow: 0 0 0 1px var(--border-strong);
     transition:
-      transform var(--dur-color) var(--ease-out),
-      background-color var(--dur-color) var(--ease-out),
-      color var(--dur-color) var(--ease-out);
+      transform var(--dur-press) var(--ease-out),
+      background-color var(--dur-color) ease,
+      color var(--dur-color) ease;
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
   }
@@ -804,8 +813,8 @@ const offer = landing[lang].botardoOffer;
     line-height: 1;
     padding: 0;
     transition:
-      background-color var(--dur-color) var(--ease-out),
-      transform var(--dur-color) var(--ease-out);
+      background-color var(--dur-color) ease,
+      transform var(--dur-press) var(--ease-out);
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -910,8 +919,8 @@ const offer = landing[lang].botardoOffer;
     font-weight: 600;
     cursor: pointer;
     transition:
-      background-color var(--dur-color) var(--ease-out),
-      transform var(--dur-color) var(--ease-out);
+      background-color var(--dur-color) ease,
+      transform var(--dur-press) var(--ease-out);
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -1012,8 +1021,8 @@ const offer = landing[lang].botardoOffer;
     box-sizing: border-box;
     padding: 0;
     transition:
-      background-color var(--dur-color) var(--ease-out),
-      transform var(--dur-color) var(--ease-out);
+      background-color var(--dur-color) ease,
+      transform var(--dur-press) var(--ease-out);
   }
 
   @media (hover: hover) and (pointer: fine) {

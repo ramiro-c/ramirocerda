@@ -32,9 +32,9 @@ const path = Astro.url.pathname;
     color: var(--muted-2);
     text-decoration: none;
     transition:
-      color var(--dur-color) var(--ease-out),
-      background-color var(--dur-color) var(--ease-out),
-      transform var(--dur-color) var(--ease-out);
+      color var(--dur-color) ease,
+      background-color var(--dur-color) ease,
+      transform var(--dur-press) var(--ease-out);
   }
   @media (hover: hover) and (pointer: fine) {
     .lang a:hover {

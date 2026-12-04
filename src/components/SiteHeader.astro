@@ -99,7 +99,7 @@ const isCurrent = (href: string) => path === href || path === href.replace(/\/$/
     color: var(--text);
     text-decoration: none;
     padding: var(--space-25) var(--space-75);
-    transition: color var(--dur-color) var(--ease-out);
+    transition: color var(--dur-color) ease;
   }
   @media (hover: hover) and (pointer: fine) {
     .brand:hover {
@@ -117,9 +117,9 @@ const isCurrent = (href: string) => path === href || path === href.replace(/\/$/
     color: var(--muted);
     text-decoration: none;
     transition:
-      color var(--dur-color) var(--ease-out),
-      background-color var(--dur-color) var(--ease-out),
-      transform var(--dur-color) var(--ease-out);
+      color var(--dur-color) ease,
+      background-color var(--dur-color) ease,
+      transform var(--dur-press) var(--ease-out);
   }
   @media (hover: hover) and (pointer: fine) {
     .nav-link:hover {
@@ -146,7 +146,7 @@ const isCurrent = (href: string) => path === href || path === href.replace(/\/$/
     border-radius: var(--radius-full);
     background: transparent;
     cursor: pointer;
-    transition: transform var(--dur-color) var(--ease-out);
+    transition: transform var(--dur-press) var(--ease-out);
   }
   .nav-toggle:active {
     transform: scale(0.98);
@@ -159,7 +159,7 @@ const isCurrent = (href: string) => path === href || path === href.replace(/\/$/
     border-radius: var(--radius-full);
     background: var(--text);
     transition:
-      transform var(--dur-move) var(--ease-out),
+      transform var(--dur-color) var(--ease-out),
       opacity var(--dur-color) var(--ease-out);
   }
   .toggle-line:first-child {
@@ -202,15 +202,19 @@ const isCurrent = (href: string) => path === href || path === href.replace(/\/$/
     text-decoration: none;
     opacity: 0;
     transform: translateY(var(--space-300));
+    /* Closing: all links leave together, fast. */
     transition:
-      opacity var(--dur-move) var(--ease-out),
-      transform var(--dur-move) var(--ease-out);
-    /* Stagger in reading order, 60ms apart, never past 400ms. */
-    transition-delay: calc(min(var(--i) * 60ms, 400ms));
+      opacity var(--dur-exit) var(--ease-out),
+      transform var(--dur-exit) var(--ease-out);
   }
   .nav-panel.is-open .panel-link {
     opacity: 1;
     transform: none;
+    /* Opening: stagger in reading order, 40ms apart, never past 160ms. */
+    transition:
+      opacity var(--dur-menu) var(--ease-out),
+      transform var(--dur-menu) var(--ease-out);
+    transition-delay: calc(min(var(--i) * 40ms, 160ms));
   }
   .panel-link[aria-current="page"] {
     color: var(--accent-text);
@@ -247,8 +251,10 @@ const isCurrent = (href: string) => path === href || path === href.replace(/\/$/
 
   if (toggle && panel) {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    // Panel close duration mirrors --dur-move so the fade finishes before hiding.
-    const durMove = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--dur-move")) || 500;
+    // Panel close duration mirrors --dur-exit so the fade finishes before hiding.
+    // The build minifies "200ms" to ".2s", so read the unit instead of assuming ms.
+    const rawExit = getComputedStyle(document.documentElement).getPropertyValue("--dur-exit").trim();
+    const durExit = (rawExit.endsWith("ms") ? parseFloat(rawExit) : parseFloat(rawExit) * 1000) || 200;
     let hideTimer: number | undefined;
 
     const setOpen = (open: boolean) => {
@@ -266,7 +272,7 @@ const isCurrent = (href: string) => path === href || path === href.replace(/\/$/
         panel.classList.add("is-open");
       } else {
         panel.classList.remove("is-open");
-        const delay = reduceMotion.matches ? 0 : durMove;
+        const delay = reduceMotion.matches ? 0 : durExit;
         hideTimer = window.setTimeout(() => {
           panel.hidden = true;
         }, delay);

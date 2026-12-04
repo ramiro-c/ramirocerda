@@ -131,7 +131,7 @@ const groups = trackIds
     gap: var(--space-50);
     text-decoration: none;
     color: inherit;
-    transition: transform var(--dur-color) var(--ease-out);
+    transition: transform var(--dur-press) var(--ease-out);
   }
   .cat a:active {
     transform: scale(0.98);
@@ -163,7 +163,7 @@ const groups = trackIds
     color: var(--muted-2);
   }
   .title {
-    transition: color var(--dur-color) var(--ease-out);
+    transition: color var(--dur-color) ease;
   }
   @media (hover: hover) and (pointer: fine) {
     .cat a:hover .title {
@@ -194,7 +194,7 @@ const groups = trackIds
     transform: translateX(calc(var(--space-75) * -1));
     transition:
       opacity var(--dur-color) var(--ease-out),
-      transform var(--dur-move) var(--ease-out);
+      transform var(--dur-color) var(--ease-out);
   }
   .cat a:focus-within .go {
     opacity: 1;
