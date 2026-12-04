@@ -96,8 +96,8 @@ const year = new Date().getFullYear();
     text-decoration-thickness: 1px;
     text-underline-offset: 0.15em;
     transition:
-      color var(--dur-color) var(--ease-out),
-      transform var(--dur-color) var(--ease-out);
+      color var(--dur-color) ease,
+      transform var(--dur-press) var(--ease-out);
   }
 
   .copy-email {
@@ -110,7 +110,7 @@ const year = new Date().getFullYear();
     text-decoration-thickness: 1px;
     text-underline-offset: 0.15em;
     cursor: pointer;
-    transition: color var(--dur-color) var(--ease-out);
+    transition: color var(--dur-color) ease;
   }
   .label-stack {
     display: inline-grid;
@@ -121,8 +121,10 @@ const year = new Date().getFullYear();
   .label-stack > .is-inactive {
     visibility: hidden;
   }
-  .copy-email:hover {
-    color: var(--text);
+  @media (hover: hover) and (pointer: fine) {
+    .copy-email:hover {
+      color: var(--text);
+    }
   }
   .sr-only {
     position: absolute;
@@ -133,8 +135,10 @@ const year = new Date().getFullYear();
     white-space: nowrap;
   }
 
-  .footer-links a:hover {
-    color: var(--text);
+  @media (hover: hover) and (pointer: fine) {
+    .footer-links a:hover {
+      color: var(--text);
+    }
   }
   .footer-links a:active {
     transform: scale(0.98);

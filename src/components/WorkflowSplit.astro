@@ -152,7 +152,7 @@ const returns: Record<number, string> = {
     text-align: left;
     cursor: pointer;
     color: var(--text);
-    transition: transform var(--dur-color) var(--ease-out);
+    transition: transform var(--dur-press) var(--ease-out);
   }
   .c-row:active {
     transform: scale(0.98);
@@ -165,21 +165,30 @@ const returns: Record<number, string> = {
   }
   .label {
     color: var(--text);
-    transition: color var(--dur-color) var(--ease-out);
+    transition: color var(--dur-color) ease;
   }
-  .c-row:hover .label,
   .c-row.active .label {
     color: var(--accent-text);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .c-row:hover .label {
+      color: var(--accent-text);
+    }
   }
   .arrow {
     margin-left: auto;
     opacity: 0;
     transition: opacity var(--dur-color) var(--ease-out);
   }
-  .c-row:hover .arrow,
   .c-row.active .arrow {
     opacity: 1;
     color: var(--accent);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .c-row:hover .arrow {
+      opacity: 1;
+      color: var(--accent);
+    }
   }
   .pill {
     padding: var(--space-25) var(--space-75);

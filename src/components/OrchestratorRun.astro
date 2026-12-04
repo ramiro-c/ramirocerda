@@ -311,10 +311,12 @@ const H = 48;
     background: transparent;
     color: var(--text);
     cursor: pointer;
-    transition: border-color var(--dur-color) var(--ease-out);
+    transition: border-color var(--dur-color) ease;
   }
-  .orch-play:hover {
-    border-color: var(--accent);
+  @media (hover: hover) and (pointer: fine) {
+    .orch-play:hover {
+      border-color: var(--accent);
+    }
   }
   .orch-body {
     display: grid;
@@ -341,7 +343,7 @@ const H = 48;
   .edges path {
     stroke: var(--border-strong);
     marker-end: url(#orch-arrow);
-    transition: stroke var(--dur-color) var(--ease-out);
+    transition: stroke var(--dur-color) ease;
   }
   .edges path.is-done {
     stroke: var(--muted-2);
@@ -370,8 +372,8 @@ const H = 48;
     stroke: var(--border-strong);
     stroke-width: 1;
     transition:
-      stroke var(--dur-color) var(--ease-out),
-      fill var(--dur-color) var(--ease-out);
+      stroke var(--dur-color) ease,
+      fill var(--dur-color) ease;
   }
   .node text,
   .doc text {
@@ -422,7 +424,7 @@ const H = 48;
     cursor: pointer;
     transition:
       opacity var(--dur-color) var(--ease-out),
-      border-color var(--dur-color) var(--ease-out);
+      border-color var(--dur-color) ease;
   }
   .hop-node {
     color: var(--muted);

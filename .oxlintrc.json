@@ -1,5 +1,7 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
+  // Third-party agent skills installed with `npx skills`: vendored, not our code.
+  "ignorePatterns": [".agents/skills/**", ".claude/skills/**"],
   "categories": {
     // Both categories are blocking: a PR fails if either reports anything.
     "correctness": "error",

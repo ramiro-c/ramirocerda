@@ -87,7 +87,7 @@ const notes = (await getCollection("notes"))
     gap: var(--space-50);
     text-decoration: none;
     color: inherit;
-    transition: transform var(--dur-color) var(--ease-out);
+    transition: transform var(--dur-press) var(--ease-out);
   }
   .list li a:active {
     transform: scale(0.98);
@@ -104,10 +104,12 @@ const notes = (await getCollection("notes"))
     color: var(--muted-2);
   }
   .title {
-    transition: color var(--dur-color) var(--ease-out);
+    transition: color var(--dur-color) ease;
   }
-  .list li a:hover .title {
-    color: var(--accent-text);
+  @media (hover: hover) and (pointer: fine) {
+    .list li a:hover .title {
+      color: var(--accent-text);
+    }
   }
   .summary {
     max-width: 46ch;
@@ -119,13 +121,19 @@ const notes = (await getCollection("notes"))
     transform: translateX(calc(var(--space-75) * -1));
     transition:
       opacity var(--dur-color) var(--ease-out),
-      transform var(--dur-move) var(--ease-out);
+      transform var(--dur-color) var(--ease-out);
   }
-  .list li a:hover .go,
   .list li a:focus-within .go {
     opacity: 1;
     transform: none;
     color: var(--accent-text);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .list li a:hover .go {
+      opacity: 1;
+      transform: none;
+      color: var(--accent-text);
+    }
   }
   @media (max-width: 720px) {
     .notes h1 {

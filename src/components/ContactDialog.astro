@@ -158,13 +158,18 @@ const config = {
     transform: translateX(100%);
     /* Dark surfaces read elevation through a ring, not a drop shadow. */
     box-shadow: 0 0 0 1px var(--border-strong);
+    /* Closing is the system responding: faster than the open. */
     transition:
-      transform var(--dur-move) var(--ease-out),
-      display var(--dur-move) allow-discrete,
-      overlay var(--dur-move) allow-discrete;
+      transform var(--dur-menu) var(--ease-out),
+      display var(--dur-menu) allow-discrete,
+      overlay var(--dur-menu) allow-discrete;
   }
   .contact-sheet[open] {
     transform: translateX(0);
+    transition:
+      transform var(--dur-drawer) var(--ease-drawer),
+      display var(--dur-drawer) allow-discrete,
+      overlay var(--dur-drawer) allow-discrete;
   }
   @starting-style {
     .contact-sheet[open] {
@@ -205,13 +210,15 @@ const config = {
     color: inherit;
     cursor: pointer;
     transition:
-      background-color var(--dur-color) var(--ease-out),
-      color var(--dur-color) var(--ease-out),
-      transform var(--dur-color) var(--ease-out);
+      background-color var(--dur-color) ease,
+      color var(--dur-color) ease,
+      transform var(--dur-press) var(--ease-out);
   }
-  .contact-close:hover {
-    background: var(--text);
-    color: var(--bg);
+  @media (hover: hover) and (pointer: fine) {
+    .contact-close:hover {
+      background: var(--text);
+      color: var(--bg);
+    }
   }
   .contact-close:active {
     transform: scale(0.98);
@@ -241,7 +248,7 @@ const config = {
     color: var(--text);
     font: inherit;
     font-size: var(--text-base);
-    transition: box-shadow var(--dur-color) var(--ease-out);
+    transition: box-shadow var(--dur-color) ease;
   }
   .field textarea {
     resize: vertical;

@@ -88,7 +88,16 @@
 
   /* S9 Motion. Weighted, decelerating. Never a browser default curve. */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-color: 300ms;
+  /* iOS-like sheet curve (Ionic), for the contact drawer. */
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  /* Press feedback answers the finger: 100-160ms. */
+  --dur-press: 160ms;
+  /* Hover and color changes, seen tens of times per visit. */
+  --dur-color: 200ms;
+  /* Mobile menu: open fast, close faster. */
+  --dur-menu: 250ms;
+  --dur-exit: 200ms;
+  --dur-drawer: 400ms;
   --dur-move: 500ms;
 
   /* Layering. */
@@ -121,10 +130,27 @@
 html {
   scroll-behavior: smooth;
   scrollbar-gutter: stable;
+  /* Mobile: no gray flash on tap (controls have their own :active) and no
+     font inflation in landscape. */
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
   /* The hero bleeds to the viewport edges with 100vw. Clip, not hidden, so the
      page never grows a horizontal scrollbar and sticky still works, because clip
      does not create a scroll container. */
   overflow-x: clip;
+}
+
+/* Controls answer the tap at once and never select their label on long-press.
+   Body text stays selectable. */
+a,
+button,
+[role="button"] {
+  touch-action: manipulation;
+}
+button,
+[role="button"] {
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 body {
@@ -353,13 +379,15 @@ p {
   text-wrap: balance;
   cursor: pointer;
   transition:
-    transform var(--dur-color) var(--ease-out),
-    background-color var(--dur-color) var(--ease-out);
+    transform var(--dur-press) var(--ease-out),
+    background-color var(--dur-color) ease;
   touch-action: manipulation;
 }
-.cta-primary:hover {
-  background: var(--accent-hover);
-  transform: translateY(-1px);
+@media (hover: hover) and (pointer: fine) {
+  .cta-primary:hover {
+    background: var(--accent-hover);
+    transform: translateY(-1px);
+  }
 }
 .cta-primary:active {
   transform: scale(0.98);
@@ -386,10 +414,12 @@ p {
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
   cursor: pointer;
-  transition: color var(--dur-color) var(--ease-out);
+  transition: color var(--dur-color) ease;
 }
-.cta-link:hover {
-  color: var(--accent-text);
+@media (hover: hover) and (pointer: fine) {
+  .cta-link:hover {
+    color: var(--accent-text);
+  }
 }
 
 /* Returning visitor swaps (html[data-returning] set before paint in BaseLayout). */
@@ -471,7 +501,8 @@ pre[data-language="mermaid"] {
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    /* Reduced, not zero: fades and color changes stay, movement goes. */
+    transition-property: opacity, color, background-color, border-color, text-decoration-color !important;
     scroll-behavior: auto !important;
   }
 }
@@ -528,7 +559,7 @@ pre[data-language="mermaid"] {
 .mermaid-overlay-body {
   width: 96vw;
   max-width: 96vw;
-  max-height: 92vh;
+  max-height: 92dvh;
   overflow: auto;
   background: var(--surface);
   padding: var(--space-75);

@@ -263,7 +263,9 @@ const offer = landing[lang].botardoOffer;
     document.body.style.top = "";
     document.body.style.left = "";
     document.body.style.right = "";
-    window.scrollTo(0, savedScrollY);
+    // html has scroll-behavior: smooth; restoring must be instant or the page
+    // visibly scrolls back from the top after closing.
+    window.scrollTo({ top: savedScrollY, behavior: "instant" });
     scrollLocked = false;
   }
 
@@ -377,10 +379,19 @@ const offer = landing[lang].botardoOffer;
     }
     html += escapeHtml(raw.slice(lastIndex));
 
-    html = html.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
-    html = html.replace(/__(.+?)__/g, "<strong>$1</strong>");
-    html = html.replace(/(?<!\w)\*(.+?)\*(?!\w)/g, "<em>$1</em>");
-    html = html.replace(/`(.+?)`/g, "<code>$1</code>");
+    // Inline formatting only outside links: an URL like /agent__evals__harness
+    // must not grow a <strong> inside its href. Markers must hug their text
+    // ("2 * 3 * 4" stays math, not italics).
+    const formatInline = (segment) =>
+      segment
+        .replace(/\*\*(?!\s)(.+?)(?<!\s)\*\*/g, "<strong>$1</strong>")
+        .replace(/(?<![\w_])__(?!\s)(.+?)(?<!\s)__(?![\w_])/g, "<strong>$1</strong>")
+        .replace(/(?<![\w*])\*(?![\s*])(.+?)(?<![\s*])\*(?![\w*])/g, "<em>$1</em>")
+        .replace(/`(.+?)`/g, "<code>$1</code>");
+    html = html
+      .split(/(<a\b[^>]*>.*?<\/a>)/g)
+      .map((part, i) => (i % 2 === 1 ? part : formatInline(part)))
+      .join("");
 
     return html
       .split(/\n\n+/)
@@ -703,15 +714,17 @@ const offer = landing[lang].botardoOffer;
     /* Dark surfaces read elevation through a ring, not a drop shadow. */
     box-shadow: 0 0 0 1px var(--border-strong);
     transition:
-      transform var(--dur-color) var(--ease-out),
-      background-color var(--dur-color) var(--ease-out),
-      color var(--dur-color) var(--ease-out);
+      transform var(--dur-press) var(--ease-out),
+      background-color var(--dur-color) ease,
+      color var(--dur-color) ease;
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
   }
 
-  .botardo-island:hover {
-    transform: translateY(-1px);
+  @media (hover: hover) and (pointer: fine) {
+    .botardo-island:hover {
+      transform: translateY(-1px);
+    }
   }
 
   .botardo-island:active {
@@ -802,12 +815,14 @@ const offer = landing[lang].botardoOffer;
     line-height: 1;
     padding: 0;
     transition:
-      background-color var(--dur-color) var(--ease-out),
-      transform var(--dur-color) var(--ease-out);
+      background-color var(--dur-color) ease,
+      transform var(--dur-press) var(--ease-out);
   }
 
-  .botardo-close:hover {
-    background: var(--surface-2);
+  @media (hover: hover) and (pointer: fine) {
+    .botardo-close:hover {
+      background: var(--surface-2);
+    }
   }
   .botardo-close:active {
     transform: scale(0.98);
@@ -906,12 +921,14 @@ const offer = landing[lang].botardoOffer;
     font-weight: 600;
     cursor: pointer;
     transition:
-      background-color var(--dur-color) var(--ease-out),
-      transform var(--dur-color) var(--ease-out);
+      background-color var(--dur-color) ease,
+      transform var(--dur-press) var(--ease-out);
   }
 
-  .botardo-retry:hover {
-    background: var(--muted);
+  @media (hover: hover) and (pointer: fine) {
+    .botardo-retry:hover {
+      background: var(--muted);
+    }
   }
   .botardo-retry:active {
     transform: scale(0.98);
@@ -1006,12 +1023,14 @@ const offer = landing[lang].botardoOffer;
     box-sizing: border-box;
     padding: 0;
     transition:
-      background-color var(--dur-color) var(--ease-out),
-      transform var(--dur-color) var(--ease-out);
+      background-color var(--dur-color) ease,
+      transform var(--dur-press) var(--ease-out);
   }
 
-  .botardo-send:hover {
-    background: var(--muted);
+  @media (hover: hover) and (pointer: fine) {
+    .botardo-send:hover {
+      background: var(--muted);
+    }
   }
   .botardo-send:active {
     transform: scale(0.98);
