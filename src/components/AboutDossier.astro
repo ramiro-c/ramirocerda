@@ -38,6 +38,23 @@ const labels = {
       {copy.personal.map((paragraph) => (
         <p class="personal-p body-3">{paragraph}</p>
       ))}
+
+      <figure class="quote">
+        <blockquote class="quote-body" cite="https://www.highagency.com/">
+          <p class="quote-title heading-6">There's only now</p>
+          <p class="body-3">
+            The past no longer exists — it's just a memory appearing in the now. The future does not yet exist — it's a
+            dream of a future now appearing in the now. Life is just a series of nows.
+          </p>
+          <p class="body-3">Tick tock. Tick tock. Hear the clock? Another now has just gone by. And another one.</p>
+        </blockquote>
+        <figcaption class="quote-source caption-5">
+          George Mack,{" "}
+          <a href="https://www.highagency.com/" rel="noreferrer" target="_blank">
+            High Agency
+          </a>
+        </figcaption>
+      </figure>
     </div>
 
     <figure class="personal-photo">
@@ -139,8 +156,33 @@ const labels = {
     margin-top: var(--space-400);
     margin-bottom: var(--space-700);
   }
-  .personal-p:last-child {
-    margin-bottom: 0;
+  /* A quote I keep coming back to. It closes the personal section in its original
+     English on both pages, set off by the accent rule instead of a box so it reads
+     as part of the text, not a callout. */
+  .quote {
+    max-width: 44rem;
+    margin: var(--space-400) 0 0;
+    padding-left: var(--space-200);
+    border-left: 2px solid var(--accent-text);
+  }
+  .quote-body {
+    margin: 0;
+  }
+  .quote-body p {
+    margin: 0 0 var(--space-100);
+    color: var(--muted);
+  }
+  .quote-body .quote-title {
+    color: var(--text);
+  }
+  .quote-source {
+    margin: var(--space-100) 0 0;
+    color: var(--muted-2);
+  }
+  .quote-source a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
   .personal-photo {
     margin: 0;
